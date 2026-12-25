@@ -1,5 +1,6 @@
 const generateButton = document.getElementById("generate");
 const modeMenu = document.getElementById("mode");
+const harmonyMenu = document.getElementById("harmony");
 const swatches = document.querySelectorAll(".swatch");
 
 function randomNumber(max){
@@ -21,10 +22,48 @@ function hslToHex(h, s, l) {
 
 
 generateButton.addEventListener("click", function () {
-    swatches.forEach(function (swatch){
-        const hue = randomNumber(360);
-        const hex = hslToHex( hue, 70, 50 );
+    const baseHue = randomNumber(360);
+    let step = 15;
+    if (harmonyMenu.value === "triadic"){
+        step = 120;
+    } 
+    if (harmonyMenu.value === "complementary") {
+        step = 180;
+    }
+    if (harmonyMenu.value ==="monochromatic"){
+        step = 0;
+    }
+    swatches.forEach(function (swatch, index){
+        if (swatch.classList.contains("locked")) {
+            return;
+        }
+        let hue = randomNumber(360);
+        let sat = randomNumber(101);
+        let light = randomNumber(101);
+        if (modeMenu.value === "harmonious") {
+            hue = baseHue + index * step;
+            light = 30 + index * 12;
+            sat = 70;
+        }
+        const hex = hslToHex( hue, sat, light);
         swatch.style.backgroundColor = hex;
-        swatch.textContent = hex;
+        swatch.querySelector(".hex").textContent = hex;
+        if (light > 50){
+            swatch.style.color = "black";
+        } else {
+            swatch.style.color = "white";
+        }
+    });
+});
+
+swatches.forEach(function (swatch) {
+    const lockButton = swatch.querySelector(".lock");
+    lockButton.addEventListener("click", function () {
+        swatch.classList.toggle("locked");
+        if (swatch.classList.contains("locked")) {
+            swatch.querySelector(".lock").textContent = "🔒";
+        } else {
+            swatch.querySelector(".lock").textContent = "🔓";
+        }
     });
 });

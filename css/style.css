@@ -1,5 +1,5 @@
 body{
-    background-color: black;
+    background-color: grey;
     color: white;
 }
 
@@ -12,4 +12,8 @@ body{
     background-color: gray;
     margin: 10px;
     flex: 1;
+}
+
+.locked {
+    outline: 5px solid gold;
 }
