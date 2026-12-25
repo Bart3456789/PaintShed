@@ -2,6 +2,7 @@ const generateButton = document.getElementById("generate");
 const modeMenu = document.getElementById("mode");
 const harmonyMenu = document.getElementById("harmony");
 const swatches = document.querySelectorAll(".swatch");
+const message = document.getElementById("message");
 
 function randomNumber(max) {
     return Math.floor(Math.random() * max);
@@ -66,6 +67,7 @@ swatches.forEach(function (swatch) {
             swatch.querySelector(".lock").textContent = "🔓";
         }
     });
+    // kleur zelf kiezen
     const picker = swatch.querySelector(".picker");
     picker.addEventListener("input", function () {
         const hex = picker.value.toUpperCase();
@@ -78,4 +80,18 @@ swatches.forEach(function (swatch) {
             swatch.querySelector(".lock").textContent = "🔓";
         }
     });
+    // kleur copieren
+    const hexText = swatch.querySelector(".hex");
+    hexText.addEventListener("click", function () {
+        const code = hexText.textContent;
+        navigator.clipboard.writeText(code)
+            .then(function () {
+                message.textContent = code + " Copied!";
+            })
+            .catch(function () {
+                message.textContent = " Copy Faild!"
+            });
+    });
 });
+
+generateButton.click();
