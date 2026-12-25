@@ -3,7 +3,7 @@ const modeMenu = document.getElementById("mode");
 const harmonyMenu = document.getElementById("harmony");
 const swatches = document.querySelectorAll(".swatch");
 
-function randomNumber(max){
+function randomNumber(max) {
     return Math.floor(Math.random() * max);
 }
 
@@ -24,16 +24,16 @@ function hslToHex(h, s, l) {
 generateButton.addEventListener("click", function () {
     const baseHue = randomNumber(360);
     let step = 15;
-    if (harmonyMenu.value === "triadic"){
+    if (harmonyMenu.value === "triadic") {
         step = 120;
-    } 
+    }
     if (harmonyMenu.value === "complementary") {
         step = 180;
     }
-    if (harmonyMenu.value ==="monochromatic"){
+    if (harmonyMenu.value === "monochromatic") {
         step = 0;
     }
-    swatches.forEach(function (swatch, index){
+    swatches.forEach(function (swatch, index) {
         if (swatch.classList.contains("locked")) {
             return;
         }
@@ -45,10 +45,10 @@ generateButton.addEventListener("click", function () {
             light = 30 + index * 12;
             sat = 70;
         }
-        const hex = hslToHex( hue, sat, light);
+        const hex = hslToHex(hue, sat, light);
         swatch.style.backgroundColor = hex;
         swatch.querySelector(".hex").textContent = hex;
-        if (light > 50){
+        if (light > 50) {
             swatch.style.color = "black";
         } else {
             swatch.style.color = "white";
@@ -60,6 +60,18 @@ swatches.forEach(function (swatch) {
     const lockButton = swatch.querySelector(".lock");
     lockButton.addEventListener("click", function () {
         swatch.classList.toggle("locked");
+        if (swatch.classList.contains("locked")) {
+            swatch.querySelector(".lock").textContent = "🔒";
+        } else {
+            swatch.querySelector(".lock").textContent = "🔓";
+        }
+    });
+    const picker = swatch.querySelector(".picker");
+    picker.addEventListener("input", function () {
+        const hex = picker.value.toUpperCase();
+        swatch.style.backgroundColor = hex;
+        swatch.querySelector(".hex").textContent = hex;
+        swatch.classList.add("locked");
         if (swatch.classList.contains("locked")) {
             swatch.querySelector(".lock").textContent = "🔒";
         } else {
