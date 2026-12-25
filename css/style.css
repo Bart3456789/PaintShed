@@ -1,0 +1,15 @@
+body{
+    background-color: black;
+    color: white;
+}
+
+#palette {
+    display: flex;
+}
+
+.swatch {
+    height: 450px;
+    background-color: gray;
+    margin: 10px;
+    flex: 1;
+}

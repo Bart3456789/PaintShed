@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PaintShed</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/app.js" defer></script>
+</head>
+<body>
+    <header>
+        <h1>PaintShed</h1>
+    </header>
+
+    <main>
+        <section id="controls">
+            <!-- Keuze menu for user -->
+            <select id="mode">
+                <option value="random">Random</option>
+                <option value="harmonious">Harmonious</option>
+            </select>
+            
+            <select id="harmony">
+                <option value="analogous">Analogous</option>
+                <option value="complementary">Complementary</option>
+                <option value="triadic">Triadic</option>
+                <option value="monochromatic">Monochromatic</option>
+            </select>
+            <!-- Knop om te rollen -->
+            <button id="generate">Generate</button>
+        </section>
+        <!-- hier komen de 5 kleurvakken -->
+        <section id="palette">
+            <div class="swatch"></div>
+            <div class="swatch"></div>
+            <div class="swatch"></div>
+            <div class="swatch"></div>
+            <div class="swatch"></div>
+        </section>
+    </main>
+</body>
+</html>
